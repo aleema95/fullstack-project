@@ -1,4 +1,5 @@
 import { User } from "../models/user.model.js";
+import jwt from "jsonwebtoken"
 
 const registerUser = async (req, res) => {
     try {
@@ -27,7 +28,24 @@ const registerUser = async (req, res) => {
     }
 }
 
+const userLogin = async (req, res) => {
+
+    const {username, password} = req.body
+
+    try {
+        jwt.sign({username}, 'secretkey', (err, token) => {
+            res.json({
+                token
+            })
+        });
+
+    } catch (error) {
+        console.error(error)
+    }
+}
+
 
 export {
     registerUser,
+    userLogin
 }
