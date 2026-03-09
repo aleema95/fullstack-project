@@ -32,10 +32,22 @@ const userLogin = async (req, res) => {
 
     const {username, password} = req.body
 
+    const userMatch = await User.findOne({username: username})
+
+    if(!userMatch) return res.status(404).json({
+        message: "User does not exist"
+    })
+
+    const passwordMatch = await userMatch.comparePassword(password)
+
+    if(!passwordMatch) return res.status(400).json({
+        message: "Incorrect Password!"
+    })
+
     try {
         jwt.sign({username}, 'secretkey', (err, token) => {
             res.json({
-                token
+                 token
             })
         });
 
