@@ -4,6 +4,7 @@ import viteLogo from '/vite.svg'
 import UserRegister from './components/UserRegister/UserRegister'
 import './App.css'
 import UserLogin from './components/UserLogin/UserLogin'
+import Chat from './components/Chat/Chat'
 
 function App() {
   const [userLoggedIn, setUserLoggedIn] = useState(false)
@@ -17,7 +18,7 @@ function App() {
   //<UserRegister />
   return (
     <>
-      {userLoggedIn ? <h1>You are Logged in!!</h1> :<UserLogin />}
+      <Chat />
     </>
   )
 }

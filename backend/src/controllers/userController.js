@@ -45,10 +45,11 @@ const userLogin = async (req, res) => {
     })
 
     try {
-        jwt.sign({username}, 'secretkey', (err, token) => {
+        jwt.sign({ id: userMatch._id ,username}, 'secretkey', (err, token) => {
             res.json({
-                 token
+                token
             })
+
         });
 
     } catch (error) {
@@ -57,7 +58,22 @@ const userLogin = async (req, res) => {
 }
 
 
+const userInfo = async (req, res) => {
+    jwt.verify(req.token, 'secretkey', (err, authData) => {
+        if(err) {
+            res.status(403).json({
+                message: err
+            })
+        } else {
+            res.json({
+                authData
+            })
+        }
+    })
+}
+
 export {
     registerUser,
-    userLogin
+    userLogin,
+    userInfo
 }

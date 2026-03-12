@@ -1,4 +1,5 @@
 import React, { useState} from "react";
+import { Link } from "react-router-dom";
 
 function UserRegister() {
 
@@ -54,6 +55,7 @@ function UserRegister() {
     return (
         <>
             <div>
+              <Link to={"/"}>Home</Link>
                 <h2>Register</h2>
 
                 <form onSubmit={handleSubmit}>
